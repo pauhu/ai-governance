@@ -6,10 +6,10 @@ f=decision-points.md
 [ -f "$f" ] || { echo "FAIL: $f is missing"; exit 1; }
 awk '
 function dn() {
-  if (sec != "" && sec !~ /</ && !rec && !bad) { bad = 1; print "FAIL: decision point [" sec "] has no Record line"; exit 1 }
+  if (sec != "" && sec !~ /</ && !rec && !bad) { bad = 1; print "FAIL: decision point [" sec "] has no Record line" }
 }
 /^## / { dn(); sec = $0; rec = 0; next }
 /^Record:[[:space:]]*[^[:space:]]/ { rec = 1 }
-END { if (!bad) dn() }
+END { dn(); if (bad) exit 1 }
 ' "$f" || exit 1
 echo "PASS: $f"
